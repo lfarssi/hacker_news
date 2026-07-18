@@ -19,40 +19,49 @@ class AppState extends ChangeNotifier {
 
   AppState() {
     actionService = ActionService(authService: authService);
-    _init();
+    _loadInitialData();
   }
 
-  Future<void> _init() async {
-    _isLoggedIn = await authService.isLoggedIn();
-    notifyListeners();
+  Future<void> _loadInitialData() async {
+    await _loadLoginState();
     await fetchTopStories();
   }
 
-  Future<void> fetchTopStories() async {
-    _isLoadingStories = true;
+  Future<void> _loadLoginState() async {
+    _setLoggedIn(await authService.isLoggedIn());
+  }
+
+  void _setLoggedIn(bool value) {
+    _isLoggedIn = value;
     notifyListeners();
+  }
+
+  void _setLoadingStories(bool value) {
+    _isLoadingStories = value;
+    notifyListeners();
+  }
+
+  Future<void> fetchTopStories() async {
+    _setLoadingStories(true);
     try {
       _topStoryIds = await apiService.getTopStories();
     } catch (e) {
-      print(e);
+      debugPrint('Failed to load top stories: $e');
     } finally {
-      _isLoadingStories = false;
-      notifyListeners();
+      _setLoadingStories(false);
     }
   }
 
   Future<bool> login(String username, String password) async {
     final success = await authService.login(username, password);
     if (success) {
-      _isLoggedIn = true;
-      notifyListeners();
+      _setLoggedIn(true);
     }
     return success;
   }
 
   Future<void> logout() async {
     await authService.logout();
-    _isLoggedIn = false;
-    notifyListeners();
+    _setLoggedIn(false);
   }
 }
