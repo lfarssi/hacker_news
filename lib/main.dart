@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/app_state.dart';
+import 'theme/app_theme.dart';
 import 'screens/home_screen.dart';
 
 void main() {
@@ -19,19 +20,7 @@ class HackerNewsApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Hacker News',
-      theme: ThemeData(
-        primaryColor: const Color(0xFFFF6600), // HN Orange
-        colorScheme: ColorScheme.fromSwatch().copyWith(
-          primary: const Color(0xFFFF6600),
-          secondary: const Color(0xFFFF6600),
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFFF6600),
-          foregroundColor: Colors.white,
-        ),
-        scaffoldBackgroundColor: const Color(0xFFF6F6EF), // HN Background
-        fontFamily: 'Verdana', // Classic HN font feel
-      ),
+      theme: buildAppTheme(),
       home: const HomeScreen(),
     );
   }
