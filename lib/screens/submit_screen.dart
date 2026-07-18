@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/app_state.dart';
 
 class SubmitScreen extends StatefulWidget {
-  const SubmitScreen({Key? key}) : super(key: key);
+  const SubmitScreen({super.key});
 
   @override
   State<SubmitScreen> createState() => _SubmitScreenState();

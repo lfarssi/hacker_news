@@ -9,7 +9,7 @@ class ItemTile extends StatelessWidget {
   final int itemId;
   final int index;
 
-  const ItemTile({Key? key, required this.itemId, required this.index}) : super(key: key);
+  const ItemTile({super.key, required this.itemId, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -73,8 +73,9 @@ class ItemTile extends StatelessWidget {
                                     Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
                                     return;
                                   }
+                                  final messenger = ScaffoldMessenger.of(context);
                                   final success = await appState.actionService.upvote(item.id);
-                                  ScaffoldMessenger.of(context).showSnackBar(
+                                  messenger.showSnackBar(
                                     SnackBar(content: Text(success ? 'Upvoted!' : 'Failed to upvote')),
                                   );
                                 },

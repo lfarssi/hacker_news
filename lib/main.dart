@@ -14,7 +14,7 @@ void main() {
 }
 
 class HackerNewsApp extends StatelessWidget {
-  const HackerNewsApp({Key? key}) : super(key: key);
+  const HackerNewsApp({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -6,7 +6,43 @@ import 'login_screen.dart';
 import 'submit_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
+
+  void _openLoginScreen(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+    );
+  }
+
+  void _openSubmitScreen(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SubmitScreen()),
+    );
+  }
+
+  void _handleAddPressed(BuildContext context, AppState appState) {
+    if (appState.isLoggedIn) {
+      _openSubmitScreen(context);
+      return;
+    }
+
+    _openLoginScreen(context);
+  }
+
+  Future<void> _handleAuthPressed(BuildContext context, AppState appState) async {
+    if (appState.isLoggedIn) {
+      final messenger = ScaffoldMessenger.of(context);
+      await appState.logout();
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Logged out successfully')),
+      );
+      return;
+    }
+
+    _openLoginScreen(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,35 +54,11 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            onPressed: () {
-              if (appState.isLoggedIn) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const SubmitScreen()),
-                );
-              } else {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
-                );
-              }
-            },
+            onPressed: () => _handleAddPressed(context, appState),
           ),
           IconButton(
             icon: Icon(appState.isLoggedIn ? Icons.logout : Icons.login),
-            onPressed: () {
-              if (appState.isLoggedIn) {
-                appState.logout();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Logged out successfully')),
-                );
-              } else {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
-                );
-              }
-            },
+            onPressed: () => _handleAuthPressed(context, appState),
           ),
         ],
       ),

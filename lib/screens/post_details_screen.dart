@@ -9,7 +9,7 @@ import 'login_screen.dart';
 class PostDetailsScreen extends StatefulWidget {
   final Item item;
 
-  const PostDetailsScreen({Key? key, required this.item}) : super(key: key);
+  const PostDetailsScreen({super.key, required this.item});
 
   @override
   State<PostDetailsScreen> createState() => _PostDetailsScreenState();
@@ -74,18 +74,19 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
                     ? const CircularProgressIndicator()
                     : ElevatedButton(
                         onPressed: () async {
+                          final navigator = Navigator.of(context);
+                          final messenger = ScaffoldMessenger.of(context);
                           setState(() { isSubmitting = true; });
                           final success = await appState.actionService.comment(parentId, commentController.text);
+                          if (!mounted) {
+                            return;
+                          }
                           setState(() { isSubmitting = false; });
                           if (success) {
-                            if (mounted) {
-                              Navigator.pop(context);
-                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Comment added')));
-                            }
+                            navigator.pop();
+                            messenger.showSnackBar(const SnackBar(content: Text('Comment added')));
                           } else {
-                            if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Failed to add comment')));
-                            }
+                            messenger.showSnackBar(const SnackBar(content: Text('Failed to add comment')));
                           }
                         },
                         child: const Text('Submit'),
@@ -125,7 +126,6 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
               const SizedBox(height: 16),
               Text(
                 'WebView is not supported on this platform (${Theme.of(context).platform.name}).\nPlease run the app on an Android or iOS device/emulator to view the web content.',
-                textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 16, color: Colors.grey),
               ),
             ],
@@ -170,7 +170,7 @@ class _CommentTile extends StatelessWidget {
   final int commentId;
   final int depth;
 
-  const _CommentTile({Key? key, required this.commentId, required this.depth}) : super(key: key);
+  const _CommentTile({required this.commentId, required this.depth});
 
   @override
   Widget build(BuildContext context) {
@@ -201,7 +201,7 @@ class _CommentTile extends StatelessWidget {
               ),
             ),
             const Divider(height: 1),
-            ...comment.kids.map((kidId) => _CommentTile(commentId: kidId, depth: depth + 1)).toList(),
+            ...comment.kids.map((kidId) => _CommentTile(commentId: kidId, depth: depth + 1)),
           ],
         );
       },
